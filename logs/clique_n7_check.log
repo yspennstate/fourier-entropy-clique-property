@@ -1,0 +1,6 @@
+n=7 k=2: H/I=3.9469  Prop2.1/I=5.2357 (tree version 5.7105)  V/I=0.028  T/I=0.571  EC2/I=1.938  Lemma3.1 max ratio 0.016  Lemma3.2 max ratio 0.000  B=204.207  ok
+n=7 k=3: H/I=4.3532  Prop2.1/I=6.4089 (tree version 6.7729)  V/I=0.942  T/I=1.421  EC2/I=2.539  Lemma3.1 max ratio 0.308  Lemma3.2 max ratio 0.047  B=16594.312  ok
+n=7 k=4: H/I=3.9560  Prop2.1/I=6.2205 (tree version 6.3333)  V/I=1.485  T/I=1.702  EC2/I=1.872  Lemma3.1 max ratio 0.709  Lemma3.2 max ratio 0.192  B=53.100  ok
+n=7 k=5: H/I=4.1997  Prop2.1/I=5.9359 (tree version 6.1297)  V/I=0.925  T/I=1.194  EC2/I=1.813  Lemma3.1 max ratio 0.984  Lemma3.2 max ratio 0.307  B=12.842  ok
+n=7 k=6: H/I=4.0481  Prop2.1/I=5.4891 (tree version 5.8171)  V/I=0.411  T/I=0.806  EC2/I=1.887  Lemma3.1 max ratio 1.000  Lemma3.2 max ratio 0.365  B=8.493  ok
+n=7 k=7: H/I=3.9469  Prop2.1/I=5.2357 (tree version 5.7105)  V/I=0.028  T/I=0.571  EC2/I=1.938  Lemma3.1 max ratio 1.000  Lemma3.2 max ratio 0.388  B=7.539  ok

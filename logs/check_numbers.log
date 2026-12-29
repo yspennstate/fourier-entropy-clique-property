@@ -1,0 +1,38 @@
+(1) n = 2^j, 12 <= j <= 37, every k with 2^-12 <= lambda <= 64
+    lambda <= 11: 21 pairs, largest B = 8.752 at n=2^32, k=56
+    11 < lambda <= 64: 3 pairs
+        n=2^15 k=24 lambda=30.9 B=19.9
+        n=2^22 k=37 lambda=25.9 B=9.85
+        n=2^31 k=54 lambda=61.2 B=11.0
+(2) rows of the table at p = 1/2
+    n=2^12 k=19 lambda=1.136 B=8.47 limit=6.7 V/I=2.95
+    n=2^17 k=28 lambda=1.036 B=6.75 limit=6.64 V/I=1.99
+    n=2^24 k=41 lambda=0.699 B=6.41 limit=6.41 V/I=1.96
+    n=2^33 k=58 lambda=1.576 B=6.93 limit=6.94 V/I=1.96
+    n=2^32 k=56 lambda=10.18 B=8.75 limit=8.96 V/I=1.77
+    n=2^36 k=64 lambda=0.003919 B=5.79 limit=5.77 V/I=2.0
+(3) n=2^16: 70 values of k with 2^-3600 <= lambda <= 1, max A/I+V/I = 2.135 (at the last k 2.01), max B - limit = 0.1514
+(3) n=2^20: 68 values of k with 2^-3600 <= lambda <= 1, max A/I+V/I = 2.074 (at the last k 2.009), max B - limit = 0.07671
+(3) n=2^30: 61 values of k with 2^-3600 <= lambda <= 1, max A/I+V/I = 2.031 (at the last k 2.008), max B - limit = 0.03148
+(3) n=2^40: 55 values of k with 2^-3600 <= lambda <= 1, max A/I+V/I = 2.018 (at the last k 2.006), max B - limit = 0.01818
+(4) n=2^12: k1=19, largest of min(D, B, C(k,2)+7.33) = 23.2 at k=18, |D - reference| <= 0.081 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(4) n=2^16: k1=26, largest of min(D, B, C(k,2)+7.33) = 25.0 at k=25, |D - reference| <= 0.08 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(4) n=2^20: k1=34, largest of min(D, B, C(k,2)+7.33) = 31.7 at k=33, |D - reference| <= 0.079 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(4) n=2^24: k1=41, largest of min(D, B, C(k,2)+7.33) = 33.7 at k=40, |D - reference| <= 0.079 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(4) n=2^32: k1=56, largest of min(D, B, C(k,2)+7.33) = 38.4 at k=55, |D - reference| <= 0.079 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(4) n=2^40: k1=72, largest of min(D, B, C(k,2)+7.33) = 34.0 at k=70, |D - reference| <= 0.079 for 6<=k<=k1-3 and <= 0.35 for 3<=k<=5
+(5) exact spectra for 3 <= n <= 6
+n=3 k=2: H/I=2.9559  Prop2.1/I=6.4107 (tree version 6.2272)  V/I=0.396  T/I=1.167  EC2/I=1.250  Lemma3.1 max ratio 0.250  Lemma3.2 max ratio 0.050  B=18.255  ok
+n=3 k=3: H/I=2.9559  Prop2.1/I=6.4107 (tree version 6.2272)  V/I=0.396  T/I=1.167  EC2/I=1.250  Lemma3.1 max ratio 0.875  Lemma3.2 max ratio 0.250  B=11.354  ok
+n=4 k=2: H/I=3.7398  Prop2.1/I=6.1872 (tree version 6.4096)  V/I=0.247  T/I=0.974  EC2/I=1.562  Lemma3.1 max ratio 0.125  Lemma3.2 max ratio 0.011  B=25.859  ok
+n=4 k=3: H/I=2.8966  Prop2.1/I=6.0860 (tree version 5.9811)  V/I=0.968  T/I=1.543  EC2/I=1.507  Lemma3.1 max ratio 0.641  Lemma3.2 max ratio 0.186  B=14.683  ok
+n=4 k=4: H/I=3.7398  Prop2.1/I=6.1872 (tree version 6.4096)  V/I=0.247  T/I=0.974  EC2/I=1.562  Lemma3.1 max ratio 0.984  Lemma3.2 max ratio 0.312  B=9.644  ok
+n=5 k=2: H/I=3.8842  Prop2.1/I=5.7610 (tree version 6.1638)  V/I=0.125  T/I=0.796  EC2/I=1.766  Lemma3.1 max ratio 0.062  Lemma3.2 max ratio 0.003  B=41.856  ok
+n=5 k=3: H/I=3.2862  Prop2.1/I=6.1888 (tree version 6.2517)  V/I=1.174  T/I=1.665  EC2/I=1.791  Lemma3.1 max ratio 0.490  Lemma3.2 max ratio 0.124  B=37.134  ok
+n=5 k=4: H/I=3.9363  Prop2.1/I=6.2422 (tree version 6.3645)  V/I=0.832  T/I=1.301  EC2/I=1.627  Lemma3.1 max ratio 0.936  Lemma3.2 max ratio 0.271  B=12.658  ok
+n=5 k=5: H/I=3.8842  Prop2.1/I=5.7610 (tree version 6.1638)  V/I=0.125  T/I=0.796  EC2/I=1.766  Lemma3.1 max ratio 0.999  Lemma3.2 max ratio 0.353  B=8.601  ok
+n=6 k=2: H/I=3.9256  Prop2.1/I=5.4489 (tree version 5.9139)  V/I=0.060  T/I=0.666  EC2/I=1.879  Lemma3.1 max ratio 0.031  Lemma3.2 max ratio 0.001  B=81.568  ok
+n=6 k=3: H/I=3.9937  Prop2.1/I=6.4647 (tree version 6.6985)  V/I=1.118  T/I=1.593  EC2/I=2.151  Lemma3.1 max ratio 0.391  Lemma3.2 max ratio 0.078  B=334.613  ok
+n=6 k=4: H/I=3.9546  Prop2.1/I=6.2672 (tree version 6.3815)  V/I=1.232  T/I=1.555  EC2/I=1.728  Lemma3.1 max ratio 0.843  Lemma3.2 max ratio 0.230  B=25.165  ok
+n=6 k=5: H/I=4.0826  Prop2.1/I=5.8383 (tree version 6.1054)  V/I=0.582  T/I=1.011  EC2/I=1.786  Lemma3.1 max ratio 0.995  Lemma3.2 max ratio 0.331  B=9.889  ok
+n=6 k=6: H/I=3.9256  Prop2.1/I=5.4489 (tree version 5.9139)  V/I=0.060  T/I=0.666  EC2/I=1.879  Lemma3.1 max ratio 1.000  Lemma3.2 max ratio 0.376  B=7.961  ok
