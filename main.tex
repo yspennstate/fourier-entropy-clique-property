@@ -77,10 +77,12 @@ is $c\log^2n/(\log\log n)^2$~\cite{KKLMS20}. The example that makes $\log^2n$ sh
 \[
 f_{n,k}(G)=\mathbf 1[\,G\text{ contains a complete subgraph on $k$ vertices}\,].
 \]
-Write $m=\binom k2$ and $\lambda=\lambda_{n,k}=\binom nk2^{-m}$ for the expected number of $k$-cliques. At the clique
-number of $G(n,\frac12)$~\cite{BE76,Mat76}, $k=2\log_2n-2\log_2\log_2n+O(1)$ and $\lambda$ is of order one, and
-there $I(f_{n,k})=(1+o(1))\,2\lambda m\,e^{-\lambda}$ (\cref{lem:infl}), which is of order $\log^2n$, while the variance
-is bounded below.
+Write $m=\binom k2$ and $\lambda=\lambda_{n,k}=\binom nk2^{-m}$ for the expected number of $k$-cliques. The clique
+number of $G(n,\frac12)$ is $k=2\log_2n-2\log_2\log_2n+O(1)$~\cite{BE76,Mat76}. There are infinitely many $n$ with a
+$k$ of this size at which $\lambda$ is of order one, and then $I(f_{n,k})=(1+o(1))\,2\lambda m\,e^{-\lambda}$
+(\cref{lem:infl}), which is of order $\log^2n$, while the variance is bounded below. For such $n$ and $k$ the property is
+noise sensitive, as Lubetzky and Steif show with an argument of Kahn~\cite[Section~2.5]{LS15}: apart from the empty set,
+the spectral sample is large with high probability.
 
 The known bounds do not reach this function with a bounded constant. It is a monotone DNF formula whose $\binom nk$
 terms have $m\sim2\log_2^2n$ variables each, and every variable lies in $\binom{n-2}{k-2}$ terms, so the
@@ -586,7 +588,7 @@ be $x$ with the edges at the $w_i$, $i\in A$, taken from $y$, and let
 $\Phi=\sum_A(-1)^{|A|}(1-f)(x^A)$. Then $\Pi(1-f)(x)=\E_y\Phi$ and $|\Phi|\le8$, so
 $\|\Pi(1-f)\|_2^2\le64\,\Pr[\Phi\ne0]$. If $\Phi\ne0$ then for every $i$ there are a set $A_i$ and a $k$-clique
 $K_i$ through $w_i$ contained in the graph $x^{A_i}$. For given $A_i$ and $K_i$ this asks, for every edge $e$ of
-$K_1\cup K_2\cup K_3$, that a specified one of the independent bits $x_e$, $y_e$ be $1$, so its probability is at most
+$K_1\cup K_2\cup K_3$, that one or both of the independent bits $x_e$, $y_e$ be $1$, so its probability is at most
 the probability that $G$ contains $K_1$, $K_2$ and $K_3$. Summing over the choices of $A_i$ and $K_i$, and then over
 the triples of vertices, each triple of cliques is counted at most $k^3$ times, and we obtain
 $\sum\|\Pi(1-f)\|_2^2\le C\,k^3\,\E X^3=O(k^3)$. The same argument for one and for two vertices, together with
@@ -1285,6 +1287,9 @@ Math.} 312 (2012), 3364--3372.
 
 \bibitem{KPR87} Ph.~G.~Kolaitis, H.~J.~Pr\"omel and B.~L.~Rothschild, $K_{\ell+1}$-free graphs: asymptotic structure
 and a $0$-$1$ law, \emph{Trans. Amer. Math. Soc.} 303 (1987), 637--671.
+
+\bibitem{LS15} E.~Lubetzky and J.~E.~Steif, Strong noise sensitivity and random graphs, \emph{Ann. Probab.} 43
+(2015), 3239--3278.
 
 \bibitem{Mat76} D.~W.~Matula, The largest clique size in a random graph, Technical Report CS 7608, Southern Methodist
 University, 1976.
