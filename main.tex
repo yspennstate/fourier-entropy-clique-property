@@ -43,9 +43,10 @@ The Fourier entropy--influence conjecture of Friedgut and Kalai would give total
 monotone graph property on $n$ vertices with variance bounded below, and the property that $G(n,\frac12)$ contains a
 clique on about $2\log_2n$ vertices shows that this would be sharp. We prove the conjecture for this property: if
 $\lambda$ is the expected number of $k$-cliques, the spectral entropy is at most $2+\log_2(e(5+4\lambda))+o(1)$ times
-the total influence, uniformly over $k$ with $\lambda$ bounded. The proof codes the vertices covered by the spectral
-sample and then the edges among them, and bounds both costs by Parseval identities, the Harris inequality and Janson's
-inequality. In $G(n,p)$ with $p\le\frac12$ this gives the biased form of the conjecture, proposed by Keller, Mossel and
+the total influence, uniformly over $k$ with $\lambda$ bounded, and in the same range the ratio of the two tends
+to $4$. The bound is proved by coding the vertices covered by the spectral sample and then the edges among them, with
+Parseval identities, the Harris inequality and Janson's inequality; the limit, by locating the spectrum near the edge
+sets of cliques. In $G(n,p)$ with $p\le\frac12$ this gives the biased form of the conjecture, proposed by Keller, Mossel and
 Schlank.
 \end{abstract}
 
@@ -98,15 +99,25 @@ For every $\Lambda>0$,
 In particular $\sup\{H(f_{n,k})/I(f_{n,k}):2\le k\le n,\ \lambda_{n,k}\le\Lambda\}<\infty$.
 \end{theorem}
 
-In words, the clique property satisfies the conjecture at and above the clique number.
+In words, the clique property satisfies the conjecture at and above the clique number. On the same range the ratio
+has a limit.
+
+\begin{theorem}\label{thm:limit}
+For every $\Lambda>0$,
+\[
+\max_{2\le k\le n:\ \lambda_{n,k}\le\Lambda}\Bigl|\frac{H(f_{n,k})}{I(f_{n,k})}-4\Bigr|\to0\qquad(n\to\infty).
+\]
+\end{theorem}
+
+With \cref{lem:infl} this says that $H(f_{n,k})=(8+o(1))\,\lambda m\,e^{-\lambda}$ on this range.
 
 For $n>\Lambda$ the set $\{k\ge1:\lambda_{n,k}\le\Lambda\}$ consists of all $k$ from the clique number, up to an
-additive constant, to $n$ (\cref{lem:range}). It contains the window in which $f_{n,k}$ has variance bounded below, where the
-constant is $6.61+o(1)$ for $\lambda\le1$, and the whole range in which $f_{n,k}$ is close to $0$, where it is
-$5.76+o(1)$ as $\lambda\to0$. For much larger cliques, with $k/(\log n\log\log n)\to\infty$, the clique
-property is a union of $\binom nk$ subcubes of very small total measure, and the ratio then tends to
-$4$~\cite{ShmRare}. The second assertion follows from the first, because the finitely many functions with
-small $n$ each have a finite ratio. Below the clique number $f_{n,k}$ is close to $1$. There a bound on the entropy lost when one variable is
+additive constant, to $n$ (\cref{lem:range}). It contains the window in which $f_{n,k}$ has variance bounded below, and
+the whole range in which $f_{n,k}$ is close to $0$. For much larger cliques, with $k/(\log n\log\log n)\to\infty$, the
+limit $4$ was known: the clique property is then a union of $\binom nk$ subcubes of very small total
+measure~\cite{ShmRare}. Near the clique number that argument does not apply, since the logarithm of the number of
+cliques is much larger than the logarithm of the inverse probability. The second assertion of \cref{thm:main} follows
+from the first, because the finitely many functions with small $n$ each have a finite ratio. Below the clique number $f_{n,k}$ is close to $1$. There a bound on the entropy lost when one variable is
 fixed (\cref{prop:han}), which uses the coordinate induction of~\cite{GMP26} and the telescoping of~\cite{Han25}, with the symmetry of graph properties and Janson's inequality, gives
 $H\le(8.96+2\log_2\binom k2+o(1))\,I$ uniformly for $3\le k\le(2-\delta)\log_2n$ (\cref{cor:below}). At the values
 of $n$ we computed, the same estimate stays below $8.96+2\log_2\binom k2$ for every $k$ up to three below the clique
@@ -137,7 +148,11 @@ $\mu=\min(\Pr[f=0],\Pr[f=1])$, bounds that influence from below and shows that t
 case, and the proof uses the Harris inequality in place of Janson's.
 
 \Cref{sec:coding} proves the coding inequality and \cref{sec:two} two estimates for monotone graph properties.
-\Cref{sec:copies,sec:clique} treat copies of a graph and the clique property, \cref{sec:local} local properties,
+\Cref{sec:copies,sec:clique} treat copies of a graph and the clique property. \Cref{sec:limit} proves
+\cref{thm:limit}: when $\lambda\to0$ the spectral sample, conditioned to be nonempty, is nearly uniform on the sets of
+edges contained in exactly one clique, and when $\lambda\to c>0$ almost all of the spectrum lies on the empty set and on
+connected spanning subgraphs of $r$ vertex-disjoint cliques, with total mass $e^{-2c}c^r/r!$ for $a(T)=\E[f\chi_T]$.
+Then come, in \cref{sec:local}, local properties,
 \cref{sec:below} the range below the clique number and \cref{sec:biased} the measures $\mu_p$. \Cref{sec:remarks}
 has numerical values and remarks, and \cref{app:step} proves the restriction step used in \cref{sec:below}.
 
@@ -399,6 +414,198 @@ $\eps\le4\lambda$, $\E v=O(\lambda k)$ and $I\ge I_0$, so $A/I\le2+o(1)$. Since 
 \cref{lem:pairsum,lem:infl} give $\E\binom v2/I\le5+o(1)$. Hence $H/I\le2+\log_2(5e)+o(1)$, which is at most the bound
 claimed.
 \end{proof}
+
+\section{The limit of the ratio}\label{sec:limit}
+
+This section proves \cref{thm:limit}. It is enough to treat sequences of pairs $(n,k)$ with $n\to\infty$ and
+$\lambda=\lambda_{n,k}\to c\in[0,\Lambda]$. By \cref{lem:range} then $k\to\infty$ and $\eta\to0$, and
+\cref{lem:infl} gives
+\begin{equation}\label{eq:Ilim}
+I(f)=(2+o(1))\,\lambda m\,e^{-\lambda},\qquad m=\binom k2 .
+\end{equation}
+Let $X$ be the number of $k$-cliques of $G$, $p=\Pr[X>0]$, $q=2^{-m}$, $a(T)=\E[f\chi_T]$ and $\nu(T)=a(T)^2/p$, so
+that $\nu$ is a probability measure with $\nu(\emptyset)=p$. Logarithms are to base $2$. For $T\neq\emptyset$ we have
+$P(T)=4a(T)^2=4p\,\nu(T)$, and therefore, with $H_\nu=\sum_{T\neq\emptyset}\nu(T)\log\frac1{\nu(T)}$,
+\begin{equation}\label{eq:Hsplit}
+H(f)=P(\emptyset)\log\frac1{P(\emptyset)}+4p\,H_\nu+4p(1-p)\log\frac1{4p},\qquad P(\emptyset)=(1-2p)^2 .
+\end{equation}
+For a set $T$ of edges let $V(T)$ be the set of its endpoints and $v=|V(T)|$. We shall use the following code for a
+set $T$: the number $v$ in at most $2\log(v+1)+1$ bits, then the set $V(T)$ in at most $v\log n+1$ bits, then $T$ as a
+set of pairs of $V(T)$ in $\binom v2$ bits.
+
+\subsection{Rare cliques: $c=0$}
+With $t_j$ as in \cref{sec:clique}, now also for $j=0,1$, put $\Delta=\sum_{j=0}^{k-1}t_j$. Then
+$\E[X(X-1)]=\lambda\Delta$. Here $t_0\le\lambda\to0$ and $\eta=\sum_{j\ge2}t_j\to0$. Also $t_1\to0$: if
+$n\le2^{k/4}$ then $t_1\le kn^{k-1}2^{-m}\le k2^{-k(k-1)/4}$, and otherwise
+$t_1\le\lambda k^2/(n-k+1)\to0$. Hence $\Delta\to0$, $p=(1+o(1))\lambda$ and
+$\E[(X-f)^2]\le\E[X(X-1)]=\lambda\Delta=o(p)$.
+
+Let $N(T)$ be the number of $k$-cliques whose edge set contains $T$, so that $b(T)=\E[X\chi_T]=(-1)^{|T|}N(T)q$, and
+let $U=\{T:N(T)=1\}$. By Parseval $\sum_TN(T)^2q^2=\E X^2=\lambda(1+\Delta)$, while $\sum_TN(T)q^2=\lambda$. Hence
+$\sum_{T:N(T)\ge2}N(T)q^2\le\lambda\Delta$ and $\sum_{T:N(T)\ge2}N(T)^2q^2\le2\lambda\Delta$, and so
+$(1-\Delta)\binom nk2^m\le|U|\le\binom nk2^m$. Since $\sum_T(a-b)^2=\E[(X-f)^2]\le\lambda\Delta$, the
+Cauchy--Schwarz inequality gives $\sum_T|a^2-b^2|=O(\lambda\sqrt\Delta)$. Therefore $\nu$ is within $o(1)$, in total
+variation, of the uniform measure on $U$, and $\nu(U^c)=O(\Delta)$.
+
+\emph{Lower bound.} If $T\in U$ and $\nu(T)\le2/|U|$ then $\log(1/\nu(T))\ge\log|U|-1$, and the other elements of $U$
+carry $\nu$-mass $o(1)$. Hence $H_\nu\ge(1-o(1))\log|U|-O(1)$.
+
+\emph{Upper bound.} We show that $H_\nu\le\log|U|+o(m)$. Suppose first that $n\le k^{10}$. Then
+$k>3\log_2n$ for large $k$, and each of $t_0\le n^k2^{-m}$, $t_1\le kn^{k-1}2^{-m}$, $y=\sqrt2\,kn2^{-3k/4}$ and
+$k(2n^{-1/4})^k$, the last two from the proof of \cref{lem:range}, is exponentially small in $k$; hence
+$\Delta n^2\to0$. So $H_\nu\le1+\log|U|+\nu(U^c)\binom n2=\log|U|+O(1)$.
+
+Suppose now that $n>k^{10}$. First, by \cref{lem:touch} a vertex lies in $V(S)$ with probability at most $4\lambda k/n$,
+so that $\E_\nu v\le\lambda k/p=(1+o(1))k$. Second, let $u\ne w$ be vertices and let $\E_1$, $\E_2$ average over all
+edges at $u$ and at $w$ respectively. Then $\sum_{T:\,u,w\in V(T)}a(T)^2=\|(1-\E_1)(1-\E_2)f\|_2^2$. Let $Y$, $Z$
+and $Y_0$ be the indicators that $G$ contains a $k$-clique avoiding $u$, avoiding $w$, and avoiding both, and put
+$g=Y+Z-YZ$. The functions $f$ and $g$ differ only if every clique of $G$ contains both $u$ and $w$, so
+$\Pr[f\ne g]\le\lambda(k/n)^2$. Since $Y$ does not depend on the edges at $u$, nor $Z$ on those at $w$, neither of
+them depends on the edge $uw$, and
+\[
+(1-\E_1)(1-\E_2)g=-(Y-\E_2Y)(Z-\E_1Z).
+\]
+Put $W_2=Y-Y_0$ and $W_1=Z-Y_0$. Then $(Y-\E_2Y)^2=(W_2-\E_2W_2)^2\le W_2+\E_2W_2$, and similarly for $Z$. Given the
+edges that avoid $u$ and $w$, the variables $W_1$ and $W_2$ are independent, and so
+$\E\bigl[(W_2+\E_2W_2)(W_1+\E_1W_1)\bigr]=4\,\E[W_1W_2]$. Consequently
+\begin{equation}\label{eq:twovert}
+\sum_{T:\,u,w\in V(T)}a(T)^2\le\Bigl(\sqrt\lambda\,\frac kn+2\sqrt{\E[W_1W_2]}\Bigr)^2 .
+\end{equation}
+Counting a clique through $u$ that avoids $w$, and then a clique through $w$ that avoids $u$ and meets the first in $j$
+vertices, gives $\E[W_1W_2]\le\lambda(k/n)\sum_{j=0}^{k-1}h_j$, where
+$h_j=\binom{k-1}j\binom{n-k-1}{k-1-j}2^{-(m-\binom j2)}$. We claim that $(n/k)\sum_jh_j\to0$. For $j\ge k/2$ write
+$i=k-1-j$; then $m-\binom j2\ge(k-1)+i(3k/2-2)/2$ and $h_j\le2^{-(k-1)}(kn2^{-(3k-4)/4})^i$, and
+$n\le2k\,2^{(k-1)/2}$ by \eqref{eq:rangek}, so the sum of $(n/k)h_j$ over these $j$ tends to $0$. For $j<k/2$ and
+$k\le3\log_2n$ we have $(n/k)h_j\le\lambda\bigl(2k^22^{(j-1)/2}/n\bigr)^j$, and $2k^22^{(j-1)/2}/n\le2k^2n^{-1/4}$;
+since $\lambda\to0$, the sum tends to $0$. For $j<k/2$ and $k>3\log_2n$ we have
+$(n/k)h_j\le2^k\bigl(n2^{-(k-1)/2}\bigr)^{k-j}\le2^k(2/n)^{k/4}$, which also has sum $o(1)$. This proves the claim,
+and \eqref{eq:twovert} is at most $(1+o(1))\lambda(k/n)^2$. Summing over the pairs $\{u,w\}$ and dividing by $p$,
+\[
+\E_\nu\binom v2\le(1+o(1))\,m .
+\]
+Let $G_0=\{T\in U:v=k\}$. A subset of the edges of a clique misses a given vertex with probability $2^{-(k-1)}$, so
+$\nu(G_0)\to1$. Since $v=k$ on $G_0$, the two bounds on $\E_\nu v$ and $\E_\nu\binom v2$ give
+$\E_\nu[v\mathbf 1_{G_0^c}]=o(k)$ and $\E_\nu[\binom v2\mathbf 1_{G_0^c}]=o(m)$. Coding an element of $G_0$ by its
+index, and any other $T$ by the code above, after one bit that says which of the two is used, we get
+\[
+H_\nu\le\log|G_0|+O(1)+\E_\nu\Bigl[\mathbf 1_{G_0^c}\Bigl(2\log(v+1)+v\log n+\binom v2\Bigr)\Bigr]\le\log|U|+o(m),
+\]
+since $\log n\le k$.
+
+\emph{Conclusion.} We have $\log|U|=m+\log\binom nk+o(1)=2m+\log\lambda+o(1)$ and $\log(1/p)=\log(1/\lambda)+o(1)$.
+By \eqref{eq:Hsplit}, $H(f)=4p\bigl(H_\nu+\log(1/p)+o(m)\bigr)=(8+o(1))\,pm$, and $I(f)=(2+o(1))\,pm$ by
+\eqref{eq:Ilim}.
+
+\subsection{The threshold: $c>0$}
+
+\begin{lemma}\label{lem:factorial}
+If $\lambda_{n,k}\to c>0$ then $\E[X(X-1)\cdots(X-s+1)]\to c^s$ for every fixed $s$. Consequently $\E X^s=O(1)$, the
+variable $X$ converges to a Poisson variable of mean $c$, and $p\to1-e^{-c}$.
+\end{lemma}
+
+\begin{proof}
+This is a standard Poisson limit; we give the proof in the form needed here. By Stirling's formula
+$\bigl(en2^{-(k-1)/2}/k\bigr)^k=(c+o(1))\sqrt{2\pi k}$. The factorial moment is the sum of $2^{-M}$ over ordered
+$s$-tuples of distinct $k$-cliques $K_1,\dots,K_s$, where $M=|E(K_1)\cup\dots\cup E(K_s)|$. The tuples with pairwise
+disjoint vertex sets contribute $c^s+o(1)$, and it remains to show that the others contribute $o(1)$. Let
+$u=|\bigcup_iV(K_i)|$, for a vertex $x$ of this union let $A_x$ be the union of the vertex sets $V(K_i)$ that contain
+$x$, and put $\beta=\frac12\sum_x(|A_x|-k)\ge0$. The degree of $x$ in the union of the cliques is $|A_x|-1$, so
+$M=u(k-1)/2+\beta$. Fix $\theta\in(0,1/3)$.
+
+Suppose that two of the cliques share $t$ vertices with $\theta k\le t\le(1-\theta)k$. A shared vertex has
+$|A_x|-k\ge k-t$, so $\beta\ge t(k-t)/2\ge\theta(1-\theta)k^2/2$. At most $2^{su}$ tuples have a given set of $u$ vertices
+as their union, $k\le u\le sk$, and
+$\binom nu2^{-u(k-1)/2}\le\bigl(en2^{-(k-1)/2}/u\bigr)^u\le(1+o(1))^u$. So these tuples contribute
+$2^{O(k)}2^{-\theta(1-\theta)k^2/2}\to0$.
+
+In the other tuples any two cliques share more than $(1-\theta)k$ vertices, and we call them close, or fewer than
+$\theta k$. Closeness is an equivalence relation, since two cliques close to a third one share more than
+$(1-2\theta)k>\theta k$ vertices. Choose a representative $R_i$ of the class of $K_i$, let
+$\delta=\max_i|V(K_i)\setminus V(R_i)|$, let $Q$ be the set of vertices that lie in two cliques which are not close,
+and let $\sigma=\max(\delta,|Q|)$. If $\sigma=0$ then the cliques of a class coincide, so, the cliques being distinct,
+the tuple is vertex-disjoint. Hence $\sigma\ge1$ here. Moreover $\beta\ge(1-\theta)k\sigma/2$: a vertex of
+$V(R_i)\cap V(K_i)$ has $|A_x|-k\ge|V(K_i)\setminus V(R_i)|$ and there are more than $(1-\theta)k$ such vertices,
+while a vertex of $Q$ lies in two cliques $K_i$, $K_j$ which are not close, so that
+$|A_x|-k\ge|V(K_j)\setminus V(K_i)|>(1-\theta)k$.
+
+Label each vertex of the union by the set of cliques that contain it, and let $n_L$ be the number of vertices with
+label $L$. At most $n^u/\prod_Ln_L!$ tuples have given numbers $n_L$. For each class, the vertices that lie in all of
+its cliques and in no other one form a region with at least $k-(s+1)\sigma$ and at most $k$ vertices, and at most
+$C_s\sigma$ vertices lie outside these regions, where $C_s$ depends on $s$ only. A region with $n_L$ vertices
+contributes
+\[
+\frac{(n2^{-(k-1)/2})^{n_L}}{n_L!}\le\Bigl(\frac{en2^{-(k-1)/2}}{n_L}\Bigr)^{n_L}\le C_s'\sqrt k\,e^{(s+1)\sigma}
+\]
+(a factor $1$ if $n_L=0$), and each vertex outside the regions a factor at most $n2^{-(k-1)/2}\le k$. So one vector
+$(n_L)$ contributes at most $k^{s}\,C_s''\,k^{C_s\sigma}\,2^{-(1-\theta)k\sigma/2}$. There are at most
+$(sk+1)^{2^s}$ vectors, and the total tends to $0$.
+\end{proof}
+
+For $r\ge1$ let $\mathcal F_r$ be the family of sets of $r$ $k$-cliques with pairwise disjoint vertex sets, and put
+\[
+g_r=\sum_{F\in\mathcal F_r}\ \prod_{K\in F}(\mathbf 1_K-q),
+\]
+where $\mathbf 1_K$ is the indicator that $G$ contains $K$. Then $|\mathcal F_r|q^r\to c^r/r!$. We have $\E g_r=0$,
+and $g_r=(-q)^r|\mathcal F_r|$ where $f=0$. Hence
+\begin{equation}\label{eq:test}
+\E[fg_r]=-\E[(1-f)g_r]=-(-q)^r|\mathcal F_r|(1-p)\to-(-1)^re^{-c}\frac{c^r}{r!}.
+\end{equation}
+Let $\mathcal G_r$ be the family of the sets $T$ of edges contained in the union of some $F\in\mathcal F_r$ for which
+$T\cap E(K)$ is a connected graph on all $k$ vertices of $K$, for every $K\in F$. The cliques of $F$ are the
+components of such a $T$, so $T$ determines $F$ and lies in only one of the families $\mathcal G_r$. Since almost
+every graph on $k$ vertices is connected, $|\mathcal G_r|=(1-o(1))|\mathcal F_r|2^{rm}$. The Fourier coefficient of
+$g_r$ at $T\in\mathcal G_r$ is $(-1)^{|T|}q^r$, because a connected subset of a disjoint union of cliques lies in one
+of them. Let $g_r'$ be the part of the Fourier expansion of $g_r$ on $\mathcal G_r$. Then
+$\|g_r'\|_2^2=|\mathcal G_r|q^{2r}\to c^r/r!$. On the other hand $\|g_r\|_2^2$ is the sum over $F,F'\in\mathcal F_r$
+of the expectations of the products. The terms with $F=F'$ add up to $|\mathcal F_r|(q(1-q))^r\to c^r/r!$. A term
+with $F\ne F'$ vanishes unless every clique of either family shares an edge with a clique of the other, and then, by
+the Harris inequality, its absolute value is at most $4^r$ times the probability that $G$ contains all cliques of
+$F\cup F'$. Here $F\cup F'$ is a set of at most $2r$ distinct cliques two of which share an edge, and each such set
+arises boundedly often. By \cref{lem:factorial}, in which the disjoint tuples already give the whole limit, these
+terms add up to $o(1)$. Hence $\|g_r-g_r'\|_2^2=\|g_r\|_2^2-\|g_r'\|_2^2\to0$, and \eqref{eq:test} holds with $g_r'$
+in place of $g_r$.
+
+By the Cauchy--Schwarz inequality, $\sum_{T\in\mathcal G_r}a(T)^2\ge\E[fg_r']^2/\|g_r'\|_2^2\to e^{-2c}c^r/r!$. The
+families $\mathcal G_r$ are disjoint and
+\[
+\sum_{r\ge1}e^{-2c}\frac{c^r}{r!}=e^{-c}(1-e^{-c})=\lim p(1-p)=\lim\sum_{T\neq\emptyset}a(T)^2 .
+\]
+So each of these lower bounds is the limit, the mass outside $\{\emptyset\}\cup\mathcal G_1\cup\dots\cup\mathcal G_R$ is
+asymptotically at most some $\tau_R$ with $\tau_R\to0$ as $R\to\infty$, and, by the case of near equality,
+$\sum_{T\in\mathcal G_r}(|a(T)|-e^{-c}q^r)^2\to0$. It follows that $\log(1/\nu(T))\ge2rm-O(1)$ on all but a part of
+$\nu$-mass $o(1)$ of $\mathcal G_r$, and that $\nu(\mathcal G_r)\to e^{-2c}c^r/(r!\,p_c)$, where $p_c=1-e^{-c}$.
+Since $\sum_rrc^r/r!=ce^c$, letting first $n\to\infty$ and then $R\to\infty$ gives
+\[
+H_\nu\ge(1-o(1))\,\frac{2ce^{-c}}{p_c}\,m .
+\]
+
+For the upper bound we first show that $\E_\nu v^3=O(k^3)$. Let $w_1,w_2,w_3$ be distinct vertices, let $\E_i$ average
+over the edges at $w_i$, and put $\Pi=(1-\E_1)(1-\E_2)(1-\E_3)$. The sum of $a(T)^2$ over the $T$ with
+$w_1,w_2,w_3\in V(T)$ is $\|\Pi(1-f)\|_2^2$. Let $y$ be an independent copy of $x$, for $A\subseteq\{1,2,3\}$ let $x^A$
+be $x$ with the edges at the $w_i$, $i\in A$, taken from $y$, and let
+$\Phi=\sum_A(-1)^{|A|}(1-f)(x^A)$. Then $\Pi(1-f)(x)=\E_y\Phi$ and $|\Phi|\le8$, so
+$\|\Pi(1-f)\|_2^2\le64\,\Pr[\Phi\ne0]$. If $\Phi\ne0$ then for every $i$ there are a set $A_i$ and a $k$-clique
+$K_i$ through $w_i$ contained in the graph $x^{A_i}$. For given $A_i$ and $K_i$ this asks, for every edge $e$ of
+$K_1\cup K_2\cup K_3$, that a specified one of the independent bits $x_e$, $y_e$ be $1$, so its probability is at most
+the probability that $G$ contains $K_1$, $K_2$ and $K_3$. Summing over the choices of $A_i$ and $K_i$, and then over
+the triples of vertices, each triple of cliques is counted at most $k^3$ times, and we obtain
+$\sum\|\Pi(1-f)\|_2^2\le C\,k^3\,\E X^3=O(k^3)$. The same argument for one and for two vertices, together with
+\cref{lem:factorial} and $p\to p_c>0$, gives $\E_\nu v^3=O(k^3)$.
+
+Now let $\mathcal B$ be the complement of $\{\emptyset\}\cup\mathcal G_1\cup\dots\cup\mathcal G_R$, so that
+$\nu(\mathcal B)\le\tau_R/p_c+o(1)$. Coding first which of $\{\emptyset\},\mathcal G_1,\dots,\mathcal G_R,\mathcal B$
+contains $T$, then the index of $T$ in its family, or the code above if $T\in\mathcal B$, we find
+\[
+H_\nu\le\sum_{r\le R}\nu(\mathcal G_r)\log|\mathcal G_r|+O_R(1)
+ +\E_\nu\Bigl[\mathbf 1_{\mathcal B}\Bigl(2\log(v+1)+v\log n+\binom v2\Bigr)\Bigr].
+\]
+Here $\log|\mathcal G_r|=2rm+O_R(1)$, $\log n\le k$, and by H\"older's inequality the last term is
+$O\bigl(\nu(\mathcal B)^{1/3}k^2\bigr)$. Hence $H_\nu\le(1+o(1))(2ce^{-c}/p_c)\,m+O(\tau_R^{1/3}m)$, and $R$ is
+arbitrary. So $H_\nu=(2+o(1))\,ce^{-c}m/p_c$, and by \eqref{eq:Hsplit}
+\[
+H(f)=4pH_\nu+O(1)=(8+o(1))\,ce^{-c}m .
+\]
+With \eqref{eq:Ilim} this gives $H(f)/I(f)\to4$.\qed
 
 \section{Local properties}\label{sec:local}
 
@@ -857,7 +1064,7 @@ $2^{36}$ & $64$ & $0.0039$ & $5.79$ & $5.77$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The bound can lie below the limit value because at finite $n$ the vertex term $V/I$ is below its limit $2$; at
+The bound can lie below the last column because at finite $n$ the vertex term $V/I$ is below its limit $2$; at
 $\lambda=10.18$ it is $1.77$.
 \end{remark}
 
@@ -911,10 +1118,9 @@ property the stars are the natural choice because the minterms are determined by
 \cref{cor:below} loses a term of order $\log k$ for $k\le(2-\delta)\log_2n$. At one or two values of $k$ just below the
 clique number our bound is of order $\log n$, because the factor $e^{\lambda\eta/2}$ in Janson's inequality is large
 there.
-\item What is the limit of $H(f_{n,k})/I(f_{n,k})$ when $\lambda_{n,k}\to\lambda$? Our upper bound is
-$2+\log_2(e(5+4\lambda))$. The dependence on $\lambda$ comes from coding $S$ inside $V(S)$ as an arbitrary set of
-pairs. \Cref{rem:super} suggests that this overcounts when several copies are present, and a proof would need control
-of the separate pieces on the Fourier side.
+\item \Cref{thm:limit} gives the limit $4$ for bounded $\lambda_{n,k}$. How fast may $\lambda_{n,k}$ tend to infinity
+with the ratio still tending to $4$? The proof treats the limit $c$ of $\lambda_{n,k}$ as fixed, and neither
+\cref{lem:factorial} nor the bound on the third moment is uniform in $c$.
 \item By \cref{prop:graphprop}, a class of graph properties satisfies the conjecture if and only if
 $\E\log_2\binom nv$ and $H(S\mid V(S))$ are $O(I)$. Do both hold for the property that the chromatic number is at least
 $k$, with $k$ near its typical value in $G(n,\frac12)$? \Cref{lem:touch,lem:pairs} apply, but the minterms overlap
@@ -946,7 +1152,7 @@ The author holds equity in Convex Nexus Capital and has a management role there.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a broader research project on the use of AI systems to prove mathematical results. The theorems, proofs and numerical computations were produced by Claude (Anthropic),
 working inside the Brain framework~\cite{BrainFramework} with its shared memory, Math
-Brain~\cite{MathBrainRepo,MathBrainPaper}, and a second Claude session read the manuscript. The question and its $\log^2n$ consequence are due to Friedgut and
+Brain~\cite{MathBrainRepo,MathBrainPaper}, and other Claude sessions read the manuscript. The question and its $\log^2n$ consequence are due to Friedgut and
 Kalai~\cite{FK96}, and the biased form is a conjecture of Keller, Mossel and Schlank~\cite{KMS12}. The correlation
 inequalities used are those of Harris~\cite{Har60} and of Janson, {\L}uczak and Ruci\'nski~\cite{JLR90}. The biased isoperimetric inequality of \cref{lem:isop} is due to Kahn and Kalai~\cite{KK07}. The induction
 on coordinates of \cref{app:step} follows Gonz\'alez, MacManus and Pereyra~\cite{GMP26}, and the telescoping is
